@@ -1,24 +1,28 @@
-import { Routes, Route } from "react-router-dom";
-import Navbar from "./Navbar";
-import Header from "./Header";
-import BootstrapSection from "./BootstrapSection";
-import MaterialSection from "./MaterialSection";
-import Footer from "./Footer";
-import "./App.css";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { useContext } from "react";
+import { AppContext } from "./context/AppContext";
+
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import Home from "./pages/Home";
+import Projects from "./pages/Projects";
+import Analytics from "./pages/Analytics";
 
 function App() {
+  const { theme } = useContext(AppContext);
+
   return (
-    <>
-      <Navbar />
-
-      <Routes>
-        <Route path="/" element={<Header />} />
-        <Route path="/bootstrap" element={<BootstrapSection />} />
-        <Route path="/material" element={<MaterialSection />} />
-      </Routes>
-
-      <Footer />
-    </>
+    <div className={theme}>   {/* IMPORTANT */}
+      <Router>
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/analytics" element={<Analytics />} />
+        </Routes>
+        <Footer />
+      </Router>
+    </div>
   );
 }
 
